@@ -31,7 +31,7 @@
                 /* RH3 is the rotary encoder click */
                 TEMPORAL_WRAPPER(
                     LAYER_QWERTY,
-                    &key_repeat,
+                    &mkp MB1,
                     ____xx____
                 )
             >;
@@ -47,7 +47,7 @@
             bindings = <
                 TEMPORAL_WRAPPER(
                     LAYER_GRAPHITE,
-                    &key_repeat,
+                    &mkp MB1,
                     ____xx____
                 )
             >;

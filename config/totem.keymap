@@ -12,7 +12,7 @@
                 /* Main 3x5x3, LB5, RB5       */
                 TOTEM_WRAPPER(
                     LAYER_QWERTY,
-                    &key_repeat,
+                    &mkp MB1,
                     VOL_MUTE
                 )
             >;
@@ -34,7 +34,7 @@
             bindings = <
                 TOTEM_WRAPPER(
                     LAYER_GAME,
-                    &kp ENTER,
+                    &mkp MB1,
                     VOL_MUTE
                 )
             >;

@@ -65,6 +65,9 @@
 #define ENC_NONE             &inc_dec_kp 0             0
 #define ENC_VOL              &inc_dec_kp C_VOL_UP      C_VOL_DN
 
+// key repeat
+#define REPEAT_KEY           &key_repeat
+
 // wireless connectivity and output modes. Cycles through profiles 1-5
 #define BT_CLEAR             &bt BT_CLR
 #define BT_1                 &bt BT_SEL 0
@@ -89,7 +92,7 @@
 #define __________                                                 &trans
 #define ____xx____                                                 &none
 #define __NONE_4__                                                 ____xx____, ____xx____, ____xx____, ____xx____
-#define BASE_L4___________________________                         &mkp MB1,   NUMBER,     &sk LSHFT
+#define BASE_L4___________________________                         REPEAT_KEY, NUMBER,     &sk LSHFT
 #define BASE_R4___________________________                         &kp SPACE,  NAVIGATION, &ko_bpsc
 #define LAYER_TRANS_______________________                         ____xx____, __________, ____xx____
 #define MODS_GACS_____________________________________             &kp LGUI,   &kp LALT,   &kp LCTRL,  &kp LSHFT
