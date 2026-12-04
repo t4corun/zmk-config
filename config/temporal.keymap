@@ -32,14 +32,14 @@
         qwerty {
             display-name = "temporal";
             bindings = <
-                /* See temporal.h for postitions              */
-                /* Main 3x5x3, LT5, LM5, LH3, RH3, RT5, RM5   */
-                /* LH3, RH3, RT5, RM5 do not physically exist */
+                /* See temporal.h for postitions   */
+                /* Main 3x5x3, LH3, RH3,           */
+				/* LH3 is the left most thumb key  */
+                /* RH3 is the rotary encoder click */
                 TEMPORAL_WRAPPER(
-                    LAYER_QWERTY,
-                    FUNCTION,
-                    ____xx____,
-                    __NONE_4__
+                    LAYER_QWERTY,					
+                    &key_repeat,
+                    ____xx____
                 )
             >;
 
@@ -54,9 +54,8 @@
             bindings = <
                 TEMPORAL_WRAPPER(
                     LAYER_GRAPHITE,
-                    FUNCTION,
-                    ____xx____,
-                    __NONE_4__
+                    &key_repeat,
+                    ____xx____
                 )
             >;
 
@@ -72,8 +71,7 @@
                 TEMPORAL_WRAPPER(
                     LAYER_GAME,
                     &kp ENTER,
-                    ____xx____,
-                    __NONE_4__
+                    ____xx____
                 )
             >;
 
@@ -89,8 +87,7 @@
                 TEMPORAL_WRAPPER(
                     LAYER_GAMENUM,
                     &kp ENTER,
-                    ____xx____,
-                    __NONE_4__
+                    ____xx____
                 )
             >;
 
@@ -106,8 +103,7 @@
                 TEMPORAL_WRAPPER(
                     LAYER_NAVIGATION,
                     NAVLOCK,
-                    ____xx____,
-                    __NONE_4__
+                    ____xx____
                 )
             >;
 
@@ -123,8 +119,7 @@
                 TEMPORAL_WRAPPER(
                     LAYER_NUMBER,
                     NUMLOCK,
-                    ____xx____,
-                    __NONE_4__
+                    ____xx____
                 )
             >;
 
@@ -140,8 +135,7 @@
                 TEMPORAL_WRAPPER(
                     LAYER_SYMBOL,
                     &sk LCTRL,
-                    ____xx____,
-                    __NONE_4__
+                    ____xx____
                 )
             >;
 
@@ -156,9 +150,8 @@
             bindings = <
                 TEMPORAL_WRAPPER(
                     LAYER_FUNCTION,
-                    __________,
-                    ____xx____,
-                    __NONE_4__
+                    OUTPUT_TOG,
+                    ____xx____
                 )
             >;
 
