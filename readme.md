@@ -39,7 +39,7 @@ General Learnings
 
 My shield is for a 38 key layout. If you wish to implement the 42 key version then you will need to do the following
 
-1. Enable the outer columns in the overlays. Add pin 21 back to each left and right overlay file 
+1. **.overlay:** Enable the outer columns in the overlays. Add pin 21 back to each left and right overlay file 
 
 
 ```c
@@ -66,7 +66,7 @@ My shield is for a 38 key layout. If you wish to implement the 42 key version th
 };
 ```
 
-2. Tell ZMK how your board is laid out. In `temporal.dtsi` add in the outer columns and rename everything
+2. **temporal.dtsi: ** Tell ZMK how your board is laid out. Add in the outer columns and renumber everything
 
 ```C
     default_transform: temporal_42_transform {
@@ -82,7 +82,7 @@ My shield is for a 38 key layout. If you wish to implement the 42 key version th
     };
 ```
 
-3. Adjust the wrapper and timerless positions in `temporal.h`. This is so the keybinds you send in are positioned properly and combos will work
+3. **temporal.h** Adjust the wrapper and timerless positions. This is so the keybinds you send in are positioned properly and combos will work
 
 ```C
 #define TEMPORAL_LAYOUT(                                       \
@@ -114,7 +114,7 @@ lm5  lm4  lm3  lm2  lm1  lm0     rm0  rm1  rm2  rm3  rm4  rm5  \
  */
  ```
 
-4. Adjust `temporal.keymap` to add the new key bindings
+4. **temporal.keymap:** add the new key bindings
 
 ```C
 / {
@@ -143,7 +143,7 @@ lm5  lm4  lm3  lm2  lm1  lm0     rm0  rm1  rm2  rm3  rm4  rm5  \
 
 ### Azoteq Trackpad
 
-The trackpad eats power. I had the below refresh rates with the default timeout settings and I would be dead after 3-4 days.
+The experiement is over, The trackpad eats power. I had the below refresh rates with the default timeout settings and I would be dead after 3-4 days.
 
 ```text
 report-rate-active = <10>;
@@ -159,7 +159,13 @@ report-rate-lp2 = <250>;
 95s on: lp2 6.25Hz
 ```
 
-**TPS43 Defaults:** with no additional settings these are the defaults. Units come from the `azoteq,tps43-common.yaml` binding where defined.
+#### Implementation
+
+Please refer to this [commit](https://github.com/t4corun/zmk-config/tree/a28024eef373a4a8ed13d839da6f4b7e8e0a012d) to see how I implemented the trackpad
+
+#### TPS43 Defaults
+
+with no additional settings these are the defaults. Units come from the `azoteq,tps43-common.yaml` binding where defined.
 
 | Setting | Value |
 | --- | --- |
@@ -259,12 +265,10 @@ Raw Logs
 [00:00:01.073,486] <inf> tps43: TPS43 driver successfully initialized
 ```
 
+
 ## Wishlist
 
 - Can we do OS mod swap like QMK?
-
-
-
 
 ### Special Thanks
 
@@ -277,4 +281,3 @@ holykeebs for making the azoteq tps43 trackpad kit
 geeksville for the trackpad driver
 beekeeb for the trackpad implementation example
 jlcpcb for the beautiful prints
-
