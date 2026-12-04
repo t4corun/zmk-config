@@ -1,13 +1,6 @@
 #include "temporal.h"
 #include "t4corun/t4corun.keymap"
 
-/*
- * Only builds whose shield overlay included boards/shields/temporal/trackpad.dtsi
- * (temporal_prospector, temporal_prospectorright) define this macro.
- */
-#ifdef TEMPORAL_TRACKPAD_DTSI
-#include "t4corun/trackpad.dtsi"
-#endif
 
 / {
     behaviors {
@@ -34,10 +27,10 @@
             bindings = <
                 /* See temporal.h for postitions   */
                 /* Main 3x5x3, LH3, RH3,           */
-				/* LH3 is the left most thumb key  */
+                /* LH3 is the left most thumb key  */
                 /* RH3 is the rotary encoder click */
                 TEMPORAL_WRAPPER(
-                    LAYER_QWERTY,					
+                    LAYER_QWERTY,
                     &key_repeat,
                     ____xx____
                 )

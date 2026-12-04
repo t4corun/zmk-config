@@ -5,19 +5,9 @@
  */
 
 #include "temporal.dtsi"
-#include "trackpad.dtsi"
-
-/*
- * This half has no display. boards/nice_nano_nrf52840_zmk.overlay is processed
- * AFTER this file, so it can't be disabled by label from here; this macro tells
- * it to skip the SPI/display definitions entirely.
- */
-#define TEMPORAL_NO_DISPLAY
 
 &default_transform {
-	// 6 for 42 key
-	// 5 for 38 key
-    col-offset = <5>;
+    col-offset = <5>; // 5 for 38 key. 6 for 42 key
 };
 
 &kscan {
@@ -27,9 +17,6 @@
         , <&pro_micro 18 GPIO_ACTIVE_HIGH>  // col_middle
         , <&pro_micro 19 GPIO_ACTIVE_HIGH>  // col_ring
         , <&pro_micro 20 GPIO_ACTIVE_HIGH>  // col_pinky (also encoder switch)
-
-     // I need this pin for the trackpad
-     // , <&pro_micro 21 GPIO_ACTIVE_HIGH>  // col_extra
         ;
 };
 
@@ -38,85 +25,4 @@
     b-gpios = <&pro_micro 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; // P0.06 = Encoder Pin A
     status = "okay";
 };
-
-/*
- * Azoteq Trackpad Configuration
- *
- * decided to use the the geeksville module
- * README: https://github.com/geeksville/zmk_driver_azoteq
- *
- * Beekeeb Toucan 2 is an example implementation, but note it uses a seeed xiao
- * which has different i2c pins than the nice_nano. The Toucan 2 does not have a
- * dongle, but it uses right side trackpad
- * beekeeb/zmk-keyboard-toucan2/boards/shields/toucan/toucan_right.overlay
- *
- * This Temporal will use the default i2c pins as defined in zmk
- * zmkfirmware/zmk/app/module/boards/nicekeyboards/nice_nano/nice_nano-pinctrl.dtsi
- *
- * C:\Repo\temp\zmk_driver_azoteq\dts\bindings\input\azoteq,tps43-common.yaml
- *
- */
-
-trackpad: &i2c0 {
-    status = "okay";
-    clock-frequency = <I2C_BITRATE_FAST>;
-    pinctrl-0 = <&i2c0_default>;
-    pinctrl-1 = <&i2c0_sleep>;
-    pinctrl-names = "default", "sleep";
-
-    tps43_trackpad: trackpad@74 {
-        compatible = "azoteq,tps43";
-        reg = <0x74>;
-        status = "okay";
-
-        rdy-gpios = <&pro_micro 16 GPIO_ACTIVE_HIGH>;
-        rst-gpios = <&pro_micro 21 GPIO_ACTIVE_HIGH>;
-
-        enable-power-management;
-        idle-sleep;
-
-        /* from TPS43 datasheet */
-        x-resolution = <2048>;
-        y-resolution = <1792>;
-
-        filter-settings = <0x0B>;
-
-        timeout-active = <5>;
-        timeout-idle-touch = <2>;
-        timeout-idle = <2>;
-        timeout-lp1 = <1>;
-
-        report-rate-active = <10>;
-        report-rate-idle-touch = <100>;
-        report-rate-idle = <100>;
-        report-rate-lp1 = <640>;
-        report-rate-lp2 = <640>;
-
-        sensitivity = <75>;            /* default 100 */
-        scroll-sensitivity = <30>;     /* default 50 */
-        zoom-sensitivity = <45>;       /* default 100 */
-
-        tap-distance = <15>;
-        hold-time = <500>;
-
-        zoom;
-        scroll;
-        two-finger-tap;
-        single-tap;
-        //press-and-hold;
-        //three-finger-swipe;
-        //three-finger-swipe-throttle-ms = <1200>;
-
-        switch-xy;
-        invert-x;
-        invert-y;
-        invert-scroll-x;
-    };
-};
-
-&trackpad_split {
-    device = <&tps43_trackpad>;
-    status = "okay";
-};
-
 

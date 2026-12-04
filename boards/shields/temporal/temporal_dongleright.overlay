@@ -8,7 +8,7 @@
 #include "splitdatachannel.dtsi"
 
 &default_transform {
-    col-offset = <5>;
+    col-offset = <5>; // 5 for 38 key. 6 for 42 key
 };
 
 &kscan {

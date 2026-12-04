@@ -8,8 +8,6 @@ manifest:
       url-base: https://github.com/urob
     - name: caksoylar
       url-base: https://github.com/caksoylar
-    - name: geeksville
-      url-base: https://github.com/geeksville
     - name: dmhuisma
       url-base: https://github.com/dmhuisma
     - name: t4corun
@@ -28,9 +26,6 @@ manifest:
     - name: zmk-auto-layer
       remote: urob
       revision: main
-    - name: zmk_driver_azoteq
-      remote: geeksville
-      revision: master
     - name: nice-view-battery-peripheral
       remote: t4corun
       revision: t4co/singlebattery

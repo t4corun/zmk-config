@@ -63,7 +63,7 @@ include:
     shield: temporal_prospectorleft nice_view
     artifact-name: temporal_prospector_left
   - board: nice_nano//zmk
-    shield: temporal_prospectorright
+    shield: temporal_prospectorright nice_view
 #    snippet: zmk-usb-logging
     artifact-name: temporal_prospector_right
 
